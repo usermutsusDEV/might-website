@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Link, NavLink, useLocation } from 'react-router-dom'
+import { HashRouter, Link, NavLink, useLocation } from 'react-router-dom'
 import { currentRelease, releases } from './releases'
 import './styles.css'
 
@@ -41,5 +41,5 @@ function Changelog(){return <PageIntro eyebrow="RELEASE NOTES" title="Always mov
 function About(){return <PageIntro eyebrow="ABOUT MIGHT" title="A more human way to browse." copy="Might is an independent browser project built around a simple idea: the web should feel useful, personal, and a little more joyful."><section className="about-grid"><article><span>01</span><h2>Less noise</h2><p>We believe software should respect your focus. Might’s design makes space for what matters.</p></article><article><span>02</span><h2>More curiosity</h2><p>The web is still full of possibility. We’re building tools that make exploring it feel exciting again.</p></article><article><span>03</span><h2>Built in public spirit</h2><p>Might will keep evolving, one considered release at a time. Thanks for being early.</p></article></section><section className="closing"><Logo/><h2>There’s more web ahead.</h2><Link className="button primary" to="/download">Download Might <b>→</b></Link></section></PageIntro>}
 
 function PageIntro({eyebrow,title,copy,children}){return <><section className="page-intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p>{copy}</p></section>{children}</>}
-function App(){let path=location.pathname; let Page=path==='/download'?Download:path==='/features'?Features:path==='/changelog'?Changelog:path==='/about'?About:Home; return <><Header/><main><Page/></main><footer><div className="brand"><Logo/><span>Might</span></div><p>Browse with intent.</p><span>© {new Date().getFullYear()} Might. All rights reserved.</span></footer></>}
-createRoot(document.getElementById('root')).render(<BrowserRouter><App/></BrowserRouter>)
+function App(){const { pathname: path } = useLocation(); let Page=path==='/download'?Download:path==='/features'?Features:path==='/changelog'?Changelog:path==='/about'?About:Home; return <><Header/><main><Page/></main><footer><div className="brand"><Logo/><span>Might</span></div><p>Browse with intent.</p><span>© {new Date().getFullYear()} Might. All rights reserved.</span></footer></>}
+createRoot(document.getElementById('root')).render(<HashRouter><App/></HashRouter>)
