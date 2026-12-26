@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vite/
+
+# Keep the release archives out of the web repository when hosting them on GitHub Releases.
+public/releases/*.zip
